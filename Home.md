@@ -45,7 +45,7 @@ public class CsvMultiValueConverter : IMultiValueConverter
     }
 ```
 
-Deploying that converter is easy. Refer to the namespace it resides in in the Window, UserControl etc.:
+Deploy the converter by refering to the namespace it resides in first. To do so, add the XAML Namespace in the Window, UserControl etc.:
 ```xaml
   xmlns:conv="clr-namespace:MultiBindingDemo.ConverterDomain"
 ```
