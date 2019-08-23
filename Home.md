@@ -9,7 +9,7 @@ In this program we demonstrate how to use
 * ScaleTransform for different sections
 in WPF.
 
-Here we use 4 TextBox elements with individual bindings and a fifths TextBox with a 'composite' value originating from the textboxes above.
+Here we use 4 TextBox elements with individual bindings and a fifth TextBox with a 'composite' value originating from the textboxes above.
 We combine many design patterns to make coding in teams effective; predominantly you will see MVVM and domain oriented projects. 
 The MVVM in this example is kept simple; there is no distinct class for the model, it is all in the VievModel.
 The MultiValueConverter takes an array of objects (assuming each element is a string) and concatenates the Elements using a ";" as a separator. Technically, it is a CSV, where the 'C' is not to betaken literally, we use a _semi-_colon.
@@ -50,4 +50,21 @@ Deploying that converter is easy. Refer to the namespace it resides in in the Wi
   xmlns:conv="clr-namespace:MultiBindingDemo.ConverterDomain"
 ```
 then define a StaticResource
-```xaml <conv:CsvMultiValueConverter x:Key="CsvConverter"/>```
+```xaml 
+<conv:CsvMultiValueConverter x:Key="CsvConverter"/>
+```
+Now use the Converter in a MultiBinding arrangement. Note that only the Multibinding needs to be marked as `Mode=TwoWay` and `UpdateSourceTrigger = PropertyChanged`.
+Text1, Text2, Text3, Text4 are properties in the viewmodel.
+```xaml
+<TextBox Grid.Row="5" Grid.Column="1">
+    <TextBox.Text>
+        <MultiBinding Mode="TwoWay" UpdateSourceTrigger="PropertyChanged"
+              Converter="{StaticResource CsvConverter}">
+              <Binding Path="Text1"/>
+              <Binding Path="Text2"/>
+              <Binding Path="Text3"/>
+              <Binding Path="Text4"/>
+        </MultiBinding>
+    </TextBox.Text>
+</TextBox>
+````
