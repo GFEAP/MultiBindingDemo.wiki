@@ -9,10 +9,10 @@ In this program we demonstrate how to use
 * ScaleTransform for different sections
 in WPF.
 
-Here we use 4 TextBox elements with individual bindings and a fifth TextBox with a 'composite' value originating from the textboxes above.
+Here we use 4 TextBox elements with individual bindings and a fifth TextBox with a 'composite' value originating from the textboxes above. A TextBlock demonstrates MultiBinding using a StringFormat implementation.
 We combine many design patterns to make coding in teams effective; predominantly you will see MVVM and domain oriented projects. 
-The MVVM in this example is kept simple; there is no distinct class for the model, it is all in the VievModel.
-The MultiValueConverter takes an array of objects (assuming each element is a string) and concatenates the Elements using a ";" as a separator. Technically, it is a CSV, where the 'C' is not to betaken literally, we use a _semi-_colon.
+The MVVM in this example is kept simple; there is no distinct class for the model, it is all in the _VievModel_.
+The MultiValueConverter takes an array of objects (assuming each element is a string) and concatenates the Elements using a ";" as a separator. Technically, it is a CSV, where the 'C' is not to be taken literally, we use a _semi-_colon.
 The ConvertBack method makes use of the split function of class string and finally converts that Array of strings into an array of objects.
 ```csharp
 public class CsvMultiValueConverter : IMultiValueConverter
