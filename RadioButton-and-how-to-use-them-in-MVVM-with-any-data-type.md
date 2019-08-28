@@ -64,3 +64,4 @@ private const double Scale1 = 1.0d;
 private const double Scale2 = 2.0d;
 private const double Scale1 = 3.0d;
 ```
+
